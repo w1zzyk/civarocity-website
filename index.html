@@ -1,0 +1,486 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CivaroCity — Minecraft Roleplay. Городская жизнь, профессии, экономика и собственная история. Проект в разработке.">
+<meta name="theme-color" content="#111827">
+<title>CivaroCity — Minecraft Roleplay</title>
+<style>
+:root {
+    --blue: #3b82f6;
+    --purple: #8b5cf6;
+    --cyan: #38bdf8;
+    --bg: #111827;
+    --panel: #1e293b;
+    --text: #f8fafc;
+    --muted: #94a3b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgba(17,24,39,.92);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #ffffff12;
+}
+
+nav {
+    max-width: 1200px;
+    margin: auto;
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    color: #60a5fa;
+}
+
+.logo span {
+    color: #a78bfa;
+}
+
+.links {
+    display: flex;
+    gap: 25px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.links a:hover {
+    color: white;
+}
+
+.hero {
+    position: relative;
+    min-height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 24px;
+    overflow: hidden;
+    background:
+        radial-gradient(ellipse at 20% 30%, #2563eb30, transparent 55%),
+        radial-gradient(ellipse at 80% 60%, #8b5cf630, transparent 55%),
+        #111827;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(#ffffff06 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff06 1px, transparent 1px);
+    background-size: 45px 45px;
+    pointer-events: none;
+    animation: moveGrid 20s linear infinite;
+}
+
+@keyframes moveGrid {
+    from { background-position: 0 0; }
+    to { background-position: 90px 90px; }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 900px;
+}
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    border: 1px solid #60a5fa50;
+    background: #3b82f615;
+    padding: 8px 18px;
+    border-radius: 30px;
+    color: #93c5fd;
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    background: #60a5fa;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #60a5fa;
+}
+
+h1 {
+    font-size: clamp(42px, 10vw, 110px);
+    font-weight: 900;
+    letter-spacing: -4px;
+    line-height: 1.1;
+    background: linear-gradient(100deg, #38bdf8, #3b82f6, #a78bfa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.subtitle {
+    letter-spacing: 7px;
+    font-size: 13px;
+    margin: 18px 0 30px;
+    color: #c4b5fd;
+}
+
+.hero h2 {
+    font-size: clamp(24px, 4vw, 38px);
+    margin-bottom: 16px;
+}
+
+.description {
+    max-width: 650px;
+    margin: auto;
+    color: var(--muted);
+    font-size: 17px;
+}
+
+.button {
+    display: inline-block;
+    margin-top: 32px;
+    padding: 15px 32px;
+    border-radius: 10px;
+    background: linear-gradient(110deg, #2563eb, #7c3aed);
+    color: white;
+    font-weight: bold;
+    transition: transform .2s, box-shadow .2s;
+}
+
+.button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 35px #6366f150;
+}
+
+section {
+    max-width: 1200px;
+    margin: auto;
+    padding: 80px 28px;
+    scroll-margin-top: 85px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.section-description {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 45px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.card {
+    padding: 30px;
+    background: linear-gradient(145deg, #1e293b, #192133);
+    border: 1px solid #ffffff0d;
+    border-radius: 16px;
+    transition: transform .2s, border-color .2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: #3b82f680;
+}
+
+.card-icon {
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.development {
+    background: linear-gradient(120deg, #1e293b, #241d3c);
+    border: 1px solid #ffffff12;
+    border-radius: 20px;
+    padding: 45px;
+    text-align: center;
+}
+
+.development h2 {
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.development p {
+    color: var(--muted);
+    max-width: 650px;
+    margin: auto;
+}
+
+footer {
+    border-top: 1px solid #ffffff12;
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+footer .logo {
+    margin-bottom: 12px;
+}
+
+footer p {
+    margin-top: 8px;
+}
+
+@media (max-width: 800px) {
+    .features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 550px) {
+    nav {
+        flex-direction: column;
+        padding: 16px;
+    }
+
+    .links {
+        gap: 18px;
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 75vh;
+    }
+
+    h1 {
+        letter-spacing: -2px;
+    }
+
+    .subtitle {
+        letter-spacing: 4px;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 50px 20px;
+    }
+
+    .development {
+        padding: 28px 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <a class="logo" href="#home">
+            CIVARO<span>CITY</span>
+        </a>
+        <div class="links">
+            <a href="#home">Главная</a>
+            <a href="#features">Возможности</a>
+            <a href="#development">Разработка</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+
+<div class="hero" id="home">
+    <div class="hero-content">
+
+        <div class="status">
+            <span class="dot"></span>
+            Проект в разработке
+        </div>
+
+        <h1>CIVAROCITY</h1>
+
+        <div class="subtitle">
+            MINECRAFT ROLEPLAY
+        </div>
+
+        <h2>Твой город. Твоя история.</h2>
+
+        <p class="description">
+            Новый Minecraft Roleplay проект,
+            посвящённый городской жизни.
+            Создай своего персонажа, выбери профессию,
+            развивай бизнес и построй собственную историю.
+        </p>
+
+        <a class="button" href="#features">
+            Узнать о проекте
+        </a>
+
+    </div>
+</div>
+
+<section id="features">
+
+    <h2 class="section-title">Мир возможностей</h2>
+
+    <p class="section-description">
+        Игровые системы, запланированные для CivaroCity
+    </p>
+
+    <div class="features">
+
+        <article class="card">
+            <div class="card-icon">🏙️</div>
+            <h3>Городская жизнь</h3>
+            <p>
+                Исследуй город, знакомься с людьми
+                и создавай собственную историю.
+            </p>
+        </article>
+
+        <article class="card">
+            <div class="card-icon">💳</div>
+            <h3>Экономика</h3>
+            <p>
+                Банковские счета, переводы,
+                покупки и управление финансами.
+            </p>
+        </article>
+
+        <article class="card">
+            <div class="card-icon">🪪</div>
+            <h3>Личность</h3>
+            <p>
+                Собственный RP-персонаж,
+                уникальная ID-карта и знакомство
+                с другими жителями города.
+            </p>
+        </article>
+
+        <article class="card">
+            <div class="card-icon">🛠️</div>
+            <h3>Профессии</h3>
+            <p>
+                Выбирай работу, получай опыт
+                и развивай свою карьеру.
+            </p>
+        </article>
+
+        <article class="card">
+            <div class="card-icon">🚘</div>
+            <h3>Транспорт</h3>
+            <p>
+                Автомобили, водительские права
+                и путешествия по городу.
+            </p>
+        </article>
+
+        <article class="card">
+            <div class="card-icon">📱</div>
+            <h3>Смартфон</h3>
+            <p>
+                Виртуальный телефон, контакты,
+                приложения и городские сервисы.
+            </p>
+        </article>
+
+    </div>
+
+</section>
+
+<section id="development">
+
+    <div class="development">
+
+        <div class="status">
+            <span class="dot"></span>
+            DEVELOPMENT
+        </div>
+
+        <h2>Мы создаём новый мир</h2>
+
+        <p>
+            CivaroCity находится на ранней стадии
+            разработки. Мы работаем над игровыми
+            механиками, собственными интерфейсами
+            и системами Roleplay.
+            Публичный запуск будет объявлен позже.
+        </p>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    <div class="logo">
+        CIVARO<span>CITY</span>
+    </div>
+
+    <p>© 2026 CivaroCity Project.</p>
+
+    <p>Независимый Minecraft Roleplay проект.</p>
+
+    <p>
+        Не является официальным продуктом Minecraft
+        и не связан с Mojang или Microsoft.
+    </p>
+</footer>
+
+</body>
+</html>
